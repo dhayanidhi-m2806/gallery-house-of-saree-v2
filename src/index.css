@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ivory font-sans text-base leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply font-serif font-medium leading-[1.08]; }
+  img, svg, video { @apply block max-w-full; }
+  button { @apply cursor-pointer; }
+  :focus-visible { outline: 2px solid #b8924f; outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: #d9bd84; color: #3f0d1c; }
+}
+
+@layer components {
+  .wrap { width: min(1280px, calc(100% - 2.25rem)); margin-inline: auto; }
+  @media (min-width: 640px) { .wrap { width: min(1280px, calc(100% - 4rem)); } }
+  @media (min-width: 1024px) { .wrap { width: min(1280px, calc(100% - 7rem)); } }
+  .section { @apply py-11 sm:py-24 lg:py-28; }
+  .eyebrow { @apply mb-3.5 text-xs font-medium uppercase tracking-[.28em] text-gold; }
+  .h2 { @apply text-[2rem] text-maroon-d sm:text-5xl lg:text-[3.4rem]; }
+  .lede { @apply mt-3.5 max-w-[46ch] text-[1.06rem] text-muted; }
+
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-transparent px-7 py-3.5 text-[.82rem] font-medium uppercase tracking-[.14em] transition duration-300; }
+  .btn-primary { @apply bg-maroon text-white hover:-translate-y-0.5 hover:bg-maroon-d hover:shadow-lift; }
+  .btn-gold { @apply bg-gold text-white hover:-translate-y-0.5 hover:bg-[#a07d3d]; }
+  .btn-ghost { @apply border-current hover:border-ink hover:bg-ink hover:text-white; }
+  .btn-light { @apply border-white/60 text-white hover:bg-white hover:text-maroon-d; }
+
+  .round { @apply grid h-[46px] w-[46px] place-items-center rounded-full bg-ivory/95 shadow-md transition duration-200 hover:scale-105 hover:bg-maroon hover:text-white; }
+  .chip { @apply min-h-[40px] whitespace-nowrap rounded-full border border-ink/15 px-[18px] py-2 text-[.82rem] tracking-wide transition hover:border-maroon aria-pressed:border-maroon aria-pressed:bg-maroon aria-pressed:text-white; }
+  .scroll-x { @apply flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth; scrollbar-width: none; }
+  .scroll-x::-webkit-scrollbar { display: none; }
+  .ornament { @apply mt-[18px] flex items-center justify-center gap-3 text-gold; }
+  .ornament::before, .ornament::after { content: ''; @apply h-px w-14 bg-current opacity-70; }
+  .ornament i { @apply block h-[7px] w-[7px] rotate-45 bg-current; }
+
+  /* artwork fallback fills its frame */
+  .art, .art > svg { @apply h-full w-full; }
+}
+
+@layer utilities {
+  .lock { overflow: hidden; }
+}
+
+/* gradient headline text: maroon to gold */
+.text-gradient { background-image: linear-gradient(90deg, #5b1428 0%, #8c3a3a 45%, #b8924f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* hero ticker */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* vertical lifestyle columns */
+@keyframes col-up { to { transform: translateY(-50%); } }
+@keyframes col-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+.col-up { animation: col-up 70s linear infinite; }
+.col-down { animation: col-down 70s linear infinite; }
+.fade-y { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); }
+
+/* clothes rod — matte charcoal */
+.rod { background: linear-gradient(#4a4a4d, #2a2a2c 45%, #1b1b1d 60%, #333335); box-shadow: 0 4px 10px rgba(0, 0, 0, .3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .col-up, .col-down { animation: none; }
+}
