@@ -11,14 +11,13 @@ import { ProductsView } from './ProductsView';
 
 /* ---------------- login ---------------- */
 function Login({ onDone }: { onDone: () => void }) {
-  const [user, setUser] = useState('admin');
   const [pw, setPw] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true); setErr('');
-    try { await api.login(user, pw); onDone(); } catch (x) { setErr(x instanceof Error ? x.message : 'Could not sign in'); }
+    try { await api.login('', pw); onDone(); } catch (x) { setErr(x instanceof Error ? x.message : 'Could not sign in'); }
     setBusy(false);
   };
   return (
@@ -29,12 +28,11 @@ function Login({ onDone }: { onDone: () => void }) {
           <small className="mt-1.5 block text-[.55rem] font-medium tracking-[.42em] text-gold">ADMIN</small>
         </div>
         <div className="grid gap-4">
-          <Label text="Username"><input className={field} autoComplete="username" value={user} onChange={(e) => setUser(e.target.value)} /></Label>
-          <Label text="Password"><input className={field} type="password" autoComplete="current-password" autoFocus value={pw} onChange={(e) => setPw(e.target.value)} /></Label>
+          <Label text="Admin password"><input className={field} type="password" autoComplete="current-password" autoFocus value={pw} onChange={(e) => setPw(e.target.value)} /></Label>
         </div>
         {err && <p role="alert" className="mt-4 text-sm text-red-700">{err}</p>}
         <button type="submit" disabled={busy || !pw} className={`${btnPrimary} mt-6 w-full`}>{busy ? 'Signing in…' : 'Sign in'}</button>
-        <p className="mt-5 text-center text-xs text-muted">Authorised staff only.</p>
+        <p className="mt-5 text-center text-xs text-muted">Use the password for the admin email configured in Supabase.</p>
       </form>
     </div>
   );

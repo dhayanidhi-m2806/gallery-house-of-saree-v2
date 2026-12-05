@@ -21,6 +21,10 @@ ADMIN_PASSWORD='choose-a-strong-one' npm start   # site + admin at http://localh
   on persistent storage when you deploy (a host that wipes the disk on every deploy will lose uploads).
 - Run it behind HTTPS in production. Env vars: `PORT` (8787), `DATA_DIR`, `DIST_DIR`.
 
+## Deploy on Netlify
+
+For the Netlify + Supabase production setup, follow [`NETLIFY_SUPABASE_SETUP.md`](./NETLIFY_SUPABASE_SETUP.md) and run [`supabase/schema.sql`](./supabase/schema.sql) in the Supabase SQL Editor before deploying. The serverless API lives in `netlify/functions/api.mjs`; never expose the Supabase service-role key to browser code.
+
 ## Admin panel
 
 Dashboard · Home / Saree Collection / Saree Fletting page managers (every image slot: upload, replace, remove, preview) ·
