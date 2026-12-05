@@ -75,7 +75,7 @@ export const api = {
 
 /** Shrinks big photos in the browser before upload (max 1800 px, JPEG 86%). Videos pass through. */
 export async function prepareFile(file: File): Promise<Blob> {
-  if (!/^image\\/(jpeg|png|webp)$/.test(file.type)) return file;
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
   try {
     const bmp = await createImageBitmap(file);
     const max = 1800;
