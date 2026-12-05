@@ -166,9 +166,8 @@ async function handle(request) {
     if (!contentType || !Number.isFinite(bytes) || bytes < 1 || bytes > max) return fail(kind === 'video' ? 'Video must be MP4/WebM and no larger than 80 MB.' : 'Image must be JPG, PNG, WebP or AVIF and no larger than 12 MB.');
     const c = cfg(), path = 'uploads/' + randomUUID() + '.' + (ext === 'jpeg' ? 'jpg' : ext);
     const signed = await sb('/storage/v1/object/upload/sign/' + BUCKET + '/' + path, { method: 'POST', body: JSON.stringify({ upsert: false }) }, true);
-    const signedPath = signed.signedURL || signed.signedUrl;
-    if (!signedPath || !signed.token) return fail('Could not create a secure upload link.', 502);
-    const uploadUrl = /^https?:\/\//.test(signedPath) ? signedPath : c.url + '/storage/v1' + (signedPath.startsWith('/') ? signedPath : '/' + signedPath);
+    if (!signed.token) return fail('Could not create a secure upload link.', 502);
+    const uploadUrl = c.url + '/storage/v1/object/upload/sign/' + BUCKET + '/' + path + '?token=' + encodeURIComponent(signed.token);
     return json({ uploadUrl, token: signed.token, url: c.url + '/storage/v1/object/public/' + BUCKET + '/' + path, kind, bytes, contentType });
   }
   if (route === 'POST /api/admin/password') {
