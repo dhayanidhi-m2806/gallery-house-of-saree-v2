@@ -44,6 +44,12 @@ export const api = {
   publish: () => call<{ publishedAt: string }>('POST', '/api/admin/publish'),
   discard: () => call<{ draft: Content }>('POST', '/api/admin/discard'),
   upload: async (file: Blob) => {
+    // Keep the existing local Node server workflow working during Vite development.
+    if (import.meta.env.DEV) {
+      return call<{ url: string; kind: 'image' | 'video'; bytes: number }>(
+        'POST', '/api/admin/upload', file, { 'Content-Type': 'application/octet-stream' },
+      );
+    }
     const mime = file.type.toLowerCase();
     const extension = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif', 'video/mp4': 'mp4', 'video/webm': 'webm' } as Record<string, string>)[mime];
     if (!extension) throw new Error('Unsupported file. Use JPG, PNG, WebP, AVIF, MP4 or WebM.');
