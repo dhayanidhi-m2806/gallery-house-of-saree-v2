@@ -29,7 +29,6 @@ function Login({ onDone }: { onDone: () => void }) {
         </div>
         <div className="grid gap-4">
           <Label text="Admin password"><input className={field} type="password" autoComplete="current-password" autoFocus value={pw} onChange={(e) => setPw(e.target.value)} /></Label>
-          {false && <Label text="Password"><input className={field} type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} /></Label>}
         </div>
         {err && <p role="alert" className="mt-4 text-sm text-red-700">{err}</p>}
         <button type="submit" disabled={busy || !pw} className={`${btnPrimary} mt-6 w-full`}>{busy ? 'Signing in…' : 'Sign in'}</button>
