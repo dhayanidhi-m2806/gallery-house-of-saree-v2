@@ -10,6 +10,18 @@
 
 # The Netlify Function declares the /api/* route. Keep the SPA fallback after it.
 [[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
