@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 export const config = { path: '/api/*' };
 const BUCKET = process.env.SUPABASE_STORAGE_BUCKET || 'gallery-media';
 const COOKIE = 'gallery_admin';
-const SESSION_SECONDS = 60 * 60 * 8;
+const SESSION_SECONDS = 60 * 60;
 const MAX_IMAGE = 12 * 1024 * 1024;
 const MAX_VIDEO = 80 * 1024 * 1024;
 const emptyContent = () => ({ version: 1, images: {}, edits: {}, products: [], settings: { instagramUrl: '', whatsappNumber: '919994084089', whatsappMessage: "Hi, I'm interested in your saree collection." } });
